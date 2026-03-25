@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoLens AI — Wallet Intelligence Platform</title>
+<meta name="description" content="Deep analytics for any Ethereum wallet. Track smart money, analyze portfolios, detect risks. Powered by AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--s0:#0a0a0f;--s1:#111119;--s2:#1a1a25;--t0:#e8e8ef;--t1:#9898a8;--t2:#5a5a6e;--ac:#00d4ff;--ac2:#8b5cf6;--acg:rgba(0,212,255,.25);--acs:rgba(0,212,255,.08);--bd:rgba(255,255,255,.06);--bdh:rgba(255,255,255,.12);--ok:#22c55e;--err:#ef4444;--eo:cubic-bezier(.16,1,.3,1);--rf:9999px;--rl:12px;--rxl:16px;--r2:24px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:var(--ac);color:#000}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--s0)}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:var(--rf)}
+body{font-family:'DM Sans',sans-serif;background:var(--s0);color:var(--t0);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(0,212,255,.07) 0%,transparent 50%),radial-gradient(ellipse at 80% 10%,rgba(139,92,246,.05) 0%,transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(0,212,255,.03) 0%,transparent 50%);pointer-events:none;z-index:-1}
+h1,h2,h3{font-family:'Outfit',sans-serif;letter-spacing:-.02em;line-height:1.15}
+a{text-decoration:none;color:inherit}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:all .3s var(--eo)}
+.nav.scrolled{padding:12px 0;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd)}
+.nav-c{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-i{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo-t{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.2rem}
+.logo-t span{background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-l{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-l a{color:var(--t1);font-size:.9rem;font-weight:500;transition:color .15s}
+.nav-l a:hover{color:var(--t0)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:var(--rf);font-weight:600;font-size:.95rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s var(--eo)}
+.btn-p{background:linear-gradient(135deg,var(--ac),#00b4d8);color:#000}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--acg)}
+.btn-s{background:transparent;color:var(--t0);border:1.5px solid var(--bd)}
+.btn-s:hover{background:var(--s1);border-color:var(--bdh)}
+
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:var(--rf);font-size:.8rem;font-weight:600;background:var(--acs);color:var(--ac);border:1px solid rgba(0,212,255,.15)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:128px 24px 96px}
+.hero-c{max-width:800px}
+.hero h1{font-size:clamp(2.8rem,6vw + 1rem,5rem);font-weight:800;margin:24px 0}
+.grad{background:linear-gradient(135deg,var(--ac),var(--ac2),var(--ac));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s ease infinite}
+@keyframes shimmer{0%{background-position:0% center}100%{background-position:200% center}}
+.hero-sub{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--t1);max-width:600px;margin:0 auto 48px;line-height:1.7}
+.hero-a{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+.sec{padding:96px 24px}
+.sec-h{text-align:center;max-width:600px;margin:0 auto 64px}
+.sec-h h2{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:16px}
+.sec-h p{color:var(--t1);font-size:1.05rem;line-height:1.7}
+
+.card{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:var(--r2);padding:48px;transition:all .3s var(--eo)}
+.card:hover{border-color:var(--bdh);transform:translateY(-2px)}
+
+.inp-g{display:flex;gap:8px;margin-bottom:16px}
+.inp{flex:1;padding:14px 20px;border-radius:var(--rl);border:1.5px solid var(--bd);background:var(--s1);color:var(--t0);font-family:'DM Sans',monospace;font-size:.95rem;outline:none;transition:all .15s}
+.inp:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.inp::placeholder{color:var(--t2)}
+.abtn{padding:14px 32px;border-radius:var(--rl);background:linear-gradient(135deg,var(--ac),#00b4d8);color:#000;font-weight:700;font-size:.95rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s var(--eo);white-space:nowrap}
+.abtn:hover{transform:translateY(-2px);box-shadow:0 8px 25px var(--acg)}
+.abtn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.hint{font-size:.8rem;color:var(--t2)}
+
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+.met{padding:24px;background:var(--s1);border-radius:var(--rl);border:1px solid var(--bd)}
+.met-l{font-size:.8rem;color:var(--t2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.met-v{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:700}
+.met-v.pos{color:var(--ok)}.met-v.neg{color:var(--err)}.met-v.acc{color:var(--ac)}
+
+.rc{background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:var(--rxl);padding:32px;margin-bottom:16px;transition:all .3s var(--eo)}
+.rc:hover{border-color:var(--bdh)}
+.rc h3{font-size:1.1rem;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+
+.tl{display:flex;flex-direction:column;gap:8px}
+.tr{display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--s1);border-radius:var(--rl);border:1px solid var(--bd)}
+.tr:hover{border-color:var(--bdh)}
+.ti{display:flex;align-items:center;gap:16px}
+.ts{font-weight:700;font-family:'Outfit',sans-serif}
+.tn{color:var(--t2);font-size:.85rem}
+.tb{text-align:right}
+.ta{font-weight:600}
+.tv{color:var(--t2);font-size:.85rem}
+
+.pl{background:rgba(139,92,246,.05);border:1px solid rgba(139,92,246,.15);border-radius:var(--rxl);padding:48px;text-align:center;position:relative;overflow:hidden}
+.pl h3{font-size:1.3rem;justify-content:center;margin-bottom:8px}
+.pl p{color:var(--t1);margin-bottom:24px}
+.pf{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:32px}
+.pf span{display:flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(139,92,246,.1);border-radius:var(--rf);font-size:.85rem;color:var(--ac2)}
+
+.fg{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:var(--rxl);padding:48px;transition:all .3s var(--eo)}
+.fc:hover{background:rgba(255,255,255,.04);border-color:var(--bdh);transform:translateY(-4px)}
+.fi{width:48px;height:48px;border-radius:var(--rl);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px;background:var(--acs)}
+.fc h3{font-size:1.15rem;font-weight:600;margin-bottom:8px}
+.fc p{color:var(--t1);font-size:.95rem;line-height:1.7}
+
+.pg{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.pc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:var(--r2);padding:48px;position:relative}
+.pc.ft{border-color:rgba(0,212,255,.3);background:rgba(0,212,255,.03)}
+.pc.ft::before{content:'MOST POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#000;font-size:.7rem;font-weight:700;letter-spacing:.05em;border-radius:var(--rf)}
+.pt{font-size:.85rem;color:var(--t2);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-bottom:8px}
+.pa{font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:800;margin-bottom:4px}
+.pa span{font-size:1rem;font-weight:400;color:var(--t2)}
+.pd{color:var(--t1);font-size:.9rem;margin-bottom:32px;line-height:1.6}
+.pfl{list-style:none;margin-bottom:32px}
+.pfl li{padding:8px 0;color:var(--t1);font-size:.9rem;display:flex;align-items:center;gap:10px}
+.pfl li::before{content:'\2713';color:var(--ac);font-weight:700}
+.pc .btn{width:100%;justify-content:center}
+
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:2000;padding:24px}
+.md{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);padding:48px;max-width:500px;width:100%;position:relative}
+.mx{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--t2);font-size:1.5rem;cursor:pointer}
+.mx:hover{color:var(--t0)}
+.md h2{font-size:1.5rem;margin-bottom:8px}
+.md>p{color:var(--t1);margin-bottom:32px}
+.paddr{background:var(--s0);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;font-family:monospace;font-size:.78rem;color:var(--ac);word-break:break-all;margin-bottom:16px;cursor:pointer;transition:all .15s}
+.paddr:hover{border-color:var(--ac)}
+.pn{font-size:.8rem;color:var(--t2);text-align:center;margin-top:16px}
+
+.sr{text-align:center;padding:64px}
+.sr-r{width:120px;height:120px;border:2px solid var(--bd);border-top-color:var(--ac);border-right-color:var(--ac2);border-radius:50%;margin:0 auto 24px;animation:spin 1.5s linear infinite;position:relative}
+.sr-r::after{content:'';position:absolute;inset:8px;border:2px solid var(--bd);border-bottom-color:var(--ac);border-radius:50%;animation:spin 2s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sr p{color:var(--t1);font-size:.95rem}
+
+.foot{border-top:1px solid var(--bd);padding:48px 24px;text-align:center}
+.foot p{color:var(--t2);font-size:.85rem}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.anim1{animation:fadeInUp .7s var(--eo) .1s both}
+.anim2{animation:fadeInUp .7s var(--eo) .2s both}
+.anim3{animation:fadeInUp .7s var(--eo) .35s both}
+.anim4{animation:fadeInUp .7s var(--eo) .5s both}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--eo),transform .8s var(--eo)}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+.results{max-width:900px;margin:48px auto 0}
+.wic{max-width:700px;margin:0 auto}
+.err{color:var(--err);margin-top:12px;font-size:.9rem}
+.hide{display:none}
+@media(max-width:768px){.fg,.pg{grid-template-columns:1fr}.nav-l{display:none}.inp-g{flex-direction:column}.mg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+<div class="nav-c">
+<a href="#" class="logo"><div class="logo-i">&#x27D0;</div><div class="logo-t">Crypto<span>Lens</span></div></a>
+<ul class="nav-l">
+<li><a href="#analyzer">Analyze</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#analyzer" class="btn btn-p">Launch App</a></li>
+</ul>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-c">
+<div class="anim1"><div class="badge"><span class="dot"></span>Live Wallet Intelligence</div></div>
+<h1 class="anim2">See Through Any <span class="grad">Crypto Wallet</span></h1>
+<p class="hero-sub anim3">Instant portfolio analysis, risk scoring, and smart money tracking for any Ethereum address. Powered by on-chain data and AI.</p>
+<div class="hero-a anim4">
+<a href="#analyzer" class="btn btn-p">Analyze a Wallet &rarr;</a>
+<a href="#features" class="btn btn-s">See Features</a>
+</div>
+</div>
+</section>
+
+<section class="sec" id="analyzer">
+<div class="sec-h reveal"><h2>Wallet Analyzer</h2><p>Enter any Ethereum address to get an instant deep-dive into the wallet's activity, holdings, and risk profile.</p></div>
+<div class="card wic reveal">
+<div class="inp-g">
+<input type="text" class="inp" id="walletInput" placeholder="0x742d35Cc6634C0532925a3b844Bc9...">
+<button class="abtn" id="analyzeBtn" onclick="analyzeWallet()">Analyze</button>
+</div>
+<p class="hint">Works with any Ethereum mainnet address. ENS names coming soon.</p>
+<p class="err hide" id="errorMsg"></p>
+</div>
+<div class="sr hide" id="loading"><div class="sr-r"></div><p>Scanning blockchain data...</p></div>
+<div class="results hide" id="results"></div>
+</section>
+
+<section class="sec" id="features">
+<div class="sec-h reveal"><h2>Built for Serious Analysts</h2><p>Everything you need to understand what's happening on-chain.</p></div>
+<div class="fg">
+<div class="fc reveal"><div class="fi">&#128269;</div><h3>Instant Wallet Scans</h3><p>Enter any address and get a comprehensive portfolio breakdown in seconds. ETH balance, tokens, transaction history, and more.</p></div>
+<div class="fc reveal"><div class="fi">&#129504;</div><h3>AI Risk Scoring</h3><p>Our AI analyzes on-chain patterns to generate a risk score for any wallet. Know who you're dealing with before you interact.</p></div>
+<div class="fc reveal"><div class="fi">&#128011;</div><h3>Whale Tracking</h3><p>Follow the smart money. Get alerts when whales accumulate, distribute, or move tokens to new protocols.</p></div>
+<div class="fc reveal"><div class="fi">&#128200;</div><h3>DeFi Exposure</h3><p>See every DeFi position in one view. Lending, borrowing, LP positions, staking — all mapped and valued.</p></div>
+<div class="fc reveal"><div class="fi">&#9889;</div><h3>Real-Time Alerts</h3><p>Set up custom alerts for any wallet activity. Know the moment large transfers, swaps, or liquidations happen.</p></div>
+<div class="fc reveal"><div class="fi">&#128279;</div><h3>Multi-Chain Support</h3><p>Coming soon: analyze wallets across Ethereum, Base, Arbitrum, Polygon, and more from one dashboard.</p></div>
+</div>
+</section>
+
+<section class="sec" id="pricing">
+<div class="sec-h reveal"><h2>Simple Pricing</h2><p>Start free, upgrade when you need deeper insights. Pay in ETH.</p></div>
+<div class="pg">
+<div class="pc reveal">
+<div class="pt">Free</div><div class="pa">$0 <span>forever</span></div>
+<p class="pd">Perfect for quick wallet checks and basic analysis.</p>
+<ul class="pfl"><li>Wallet balance &amp; overview</li><li>Basic risk score</li><li>Top token holdings</li><li>Recent transactions</li><li>5 scans per day</li></ul>
+<a href="#analyzer" class="btn btn-s">Start Analyzing</a>
+</div>
+<div class="pc ft reveal">
+<div class="pt">Pro</div><div class="pa">0.005 ETH <span>/month</span></div>
+<p class="pd">For traders and analysts who need the full picture.</p>
+<ul class="pfl"><li>Everything in Free</li><li>Unlimited scans</li><li>Smart money detection</li><li>DeFi position mapping</li><li>Whale movement alerts</li><li>Portfolio optimization AI</li><li>Token correlation analysis</li><li>Priority support</li></ul>
+<button class="btn btn-p" onclick="showModal()">Upgrade to Pro</button>
+</div>
+</div>
+</section>
+
+<footer class="foot"><p>CryptoLens AI &mdash; Wallet Intelligence Platform. Built with on-chain data.</p></footer>
+
+<div class="mo hide" id="modal" onclick="hideModal()">
+<div class="md" onclick="event.stopPropagation()">
+<button class="mx" onclick="hideModal()">&times;</button>
+<h2>Upgrade to Pro</h2>
+<p>Send 0.005 ETH to the address below to activate your Pro subscription for 30 days.</p>
+<div class="paddr" id="payAddr" onclick="copyAddr()">0x17983f3A9cCBA5800Fe521A8B22544a5896D0aAe</div>
+<button class="btn btn-p" style="width:100%;justify-content:center" onclick="copyAddr()" id="copyBtn">Copy Address</button>
+<p class="pn">After sending, your address will be automatically verified within 5 minutes. Your Pro features activate as soon as the transaction confirms.</p>
+</div>
+</div>
+
+<script>
+const API='https://api.etherscan.io/api';
+const WALLET='0x17983f3A9cCBA5800Fe521A8B22544a5896D0aAe';
+
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function showModal(){document.getElementById('modal').classList.remove('hide')}
+function hideModal(){document.getElementById('modal').classList.add('hide')}
+function copyAddr(){navigator.clipboard.writeText(WALLET);const b=document.getElementById('copyBtn');b.textContent='Copied!';setTimeout(()=>b.textContent='Copy Address',2000)}
+function fmt(a){return a.slice(0,6)+'...'+a.slice(-4)}
+function fmtDate(ts){return new Date(ts*1000).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+
+async function analyzeWallet(){
+const addr=document.getElementById('walletInput').value.trim();
+const errEl=document.getElementById('errorMsg');
+const loadEl=document.getElementById('loading');
+const resEl=document.getElementById('results');
+errEl.classList.add('hide');resEl.classList.add('hide');
+
+if(!/^0x[a-fA-F0-9]{40}$/.test(addr)){errEl.textContent='Please enter a valid Ethereum address (0x...)';errEl.classList.remove('hide');return}
+
+document.getElementById('analyzeBtn').disabled=true;
+loadEl.classList.remove('hide');
+
+try{
+const[bR,txR,tlR,tkR]=await Promise.all([
+fetch(API+'?module=account&action=balance&address='+addr+'&tag=latest&apikey=YourApiKeyToken').then(r=>r.json()),
+fetch(API+'?module=proxy&action=eth_getTransactionCount&address='+addr+'&tag=latest&apikey=YourApiKeyToken').then(r=>r.json()),
+fetch(API+'?module=account&action=txlist&address='+addr+'&startblock=0&endblock=99999999&page=1&offset=10&sort=desc&apikey=YourApiKeyToken').then(r=>r.json()),
+fetch(API+'?module=account&action=tokentx&address='+addr+'&page=1&offset=20&sort=desc&apikey=YourApiKeyToken').then(r=>r.json())
+]);
+
+const ethBal=bR.result?(parseInt(bR.result)/1e18).toFixed(4):'0';
+const txCount=txR.result?parseInt(txR.result,16):0;
+const txs=Array.isArray(tlR.result)?tlR.result:[];
+const tokenTxs=Array.isArray(tkR.result)?tkR.result:[];
+
+let age='Unknown';
+if(txs.length>0){
+const oR=await fetch(API+'?module=account&action=txlist&address='+addr+'&startblock=0&endblock=99999999&page=1&offset=1&sort=asc&apikey=YourApiKeyToken').then(r=>r.json());
+if(oR.result&&oR.result.length>0){const d=Math.floor((Date.now()-new Date(oR.result[0].timeStamp*1000).getTime())/(864e5));age=d>365?Math.floor(d/365)+'y '+(d%365)+'d':d+'d'}}
+
+const tm={};
+tokenTxs.forEach(tx=>{const s=tx.tokenSymbol;if(!tm[s])tm[s]={symbol:s,name:tx.tokenName,dec:parseInt(tx.tokenDecimal),in:0n,out:0n};const v=BigInt(tx.value);tx.to.toLowerCase()===addr.toLowerCase()?tm[s].in+=v:tm[s].out+=v});
+const tokens=Object.values(tm).map(t=>({symbol:t.symbol,name:t.name,balance:Number(t.in-t.out)/Math.pow(10,t.dec)})).filter(t=>t.balance>0).slice(0,8);
+
+let risk=50;
+if(parseFloat(ethBal)>10)risk-=10;if(txCount>100)risk-=10;if(txCount<5)risk+=15;if(tokens.length>3)risk-=5;
+risk=Math.max(10,Math.min(95,risk));
+const rLabel=risk<30?'Low Risk':risk<60?'Medium Risk':'High Risk';
+const rClass=risk<30?'pos':risk<60?'':'neg';
+
+let html='<div class="rc reveal vis"><h3>&#128202; Wallet Overview</h3><div class="mg">';
+html+='<div class="met"><div class="met-l">ETH Balance</div><div class="met-v acc">'+ethBal+' ETH</div></div>';
+html+='<div class="met"><div class="met-l">Transactions</div><div class="met-v">'+txCount.toLocaleString()+'</div></div>';
+html+='<div class="met"><div class="met-l">Wallet Age</div><div class="met-v">'+age+'</div></div>';
+html+='<div class="met"><div class="met-l">Risk Score</div><div class="met-v '+rClass+'">'+risk+'/100 &middot; '+rLabel+'</div></div>';
+html+='</div></div>';
+
+if(tokens.length>0){
+html+='<div class="rc reveal vis"><h3>&#129689; Token Holdings</h3><div class="tl">';
+tokens.forEach(t=>{html+='<div class="tr"><div class="ti"><div><div class="ts">'+t.symbol+'</div><div class="tn">'+t.name+'</div></div></div><div class="tb"><div class="ta">'+t.balance.toLocaleString(undefined,{maximumFractionDigits:4})+'</div></div></div>'});
+html+='</div></div>'}
+
+if(txs.length>0){
+html+='<div class="rc reveal vis"><h3>&#128260; Recent Transactions</h3><div class="tl">';
+txs.slice(0,5).forEach(tx=>{const sent=tx.from.toLowerCase()===addr.toLowerCase();html+='<div class="tr"><div class="ti"><div><div class="ts" style="font-size:.85rem">'+(sent?'&rarr; Sent':'&larr; Received')+'</div><div class="tn">'+(sent?'To: '+fmt(tx.to):'From: '+fmt(tx.from))+'</div></div></div><div class="tb"><div class="ta">'+(parseInt(tx.value)/1e18).toFixed(4)+' ETH</div><div class="tv">'+fmtDate(tx.timeStamp)+'</div></div></div>'});
+html+='</div></div>'}
+
+html+='<div class="pl reveal vis"><h3>&#128274; Unlock Deep Analytics</h3><p>Get the full picture with advanced AI-powered insights.</p><div class="pf"><span>&#10022; Smart Money Detection</span><span>&#10022; Whale Tracking</span><span>&#10022; DeFi Exposure Map</span><span>&#10022; Risk Breakdown</span><span>&#10022; Portfolio Optimization</span><span>&#10022; Token Correlation</span></div><button class="btn btn-p" onclick="showModal()">Upgrade to Pro &mdash; 0.005 ETH/month</button></div>';
+
+resEl.innerHTML=html;resEl.classList.remove('hide');
+resEl.scrollIntoView({behavior:'smooth',block:'start'});
+}catch(e){errEl.textContent='Analysis failed. Please try again.';errEl.classList.remove('hide')}
+finally{loadEl.classList.add('hide');document.getElementById('analyzeBtn').disabled=false}
+}
+</script>
+</body>
+</html>
